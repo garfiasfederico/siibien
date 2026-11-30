@@ -2,7 +2,8 @@
 
 @section('encabezado')
     <!--Heading-->
-    <h1 class="h3 mb-0 text-gray-800">Listado de Planes Estratégicos Sectoriales y Especiales 2022-2028</h1>
+    <h1 class="h4 font-weigth-bold" style="color: #111111; font-size: 1.1rem; font-weigth: 800 !important; margin-bottom: 2px;
+     line-height: 1;">LISTADO DE PLANES ESTRATEGÍCOS SECTORIALES Y ESPECIALES 2022-2028</h1>
 @endsection
 
 @section('content')
@@ -45,74 +46,143 @@
             background-color: rgb(243, 243, 243);
 
         }
+        /* Quita la '}' suelta que tenías al inicio */
+.tabla-planes {
+    width: 100%;
+    max-width: 100px;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 35px;
+    color: #6f6f6f;
+    text-align: center;
+    font-size: 1.3em;
+}
+
+.tabla-planes-especiales {
+    width: 100%;
+    max-width: 150px;
+    margin: 24px auto;
+    border-collapse: separate;
+    border-spacing: 18px;
+    border-top: 2px solid #000000;
+    color: #6f6f6f;
+    text-align: center;
+    font-size: 1.3em;
+}
+
+.cuadro-sombra,
+.cuadro-sombra-especial {
+    width: 150px;
+    min-width: 130px;
+    height: 150px;
+    padding: 12px;
+    background-color: #f7f7f7;
+    border-radius: 16px;
+    box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.14);
+    text-align: center;
+    vertical-align: middle;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cuadro-sombra img.estrategico,
+.cuadro-sombra-especial img.estrategico {
+    max-width: 100%;
+    max-height: 120px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+.cuadro-sombra:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 10px 18px rgba(0, 0, 0, 0.2);
+}
+
+.cuadro-sombra-especial:hover {
+    transform: translateY(-4px);
+    box-shadow: 3px 5px 9px rgba(0, 0, 0, 0.2);
+}
     </style>
-    <div class="col-lg-12 mb-4">
-        <div class="card shadow mb-4">
-            <div class="card-header py-3" style="background-color: #681b2e;">
-                <h6 class="m-0 font-weight-bold text-light">Planes Estratégicos Sectoriales y Especiales 2022 - 2028</h6>
+    <div class="col-lg-12">
+       
+        <div class="bg-white w-100 border-0 shadow-none">
+             <div class="card shadow mb-3 border-0" style="border-radius: 25px; overflow: hidden;">
+            <div class="sombra-imagen card-header border-0 py-3 px-4" style="background-color: #681b2e; border-radius: 25px;">
+                <h6 class="m-0 font-weight-bold text-light">PLANES ESTRATEGÍCOS SECTORIALES Y ESPECIALES 2022-2028</h6>
             </div>
+        </div>
             <div class="card-body">
                 <center>
-                    <div style="width: 90%">
-                        <table style="color:white;text-align:center;font-size:1.3em;border:solid 1px white">
+                    <div style="width: 100%">
+                        <h3 style="margin-top: 10px; color: #6f6f6f;">PLANES ESTRATEGÍCOS SECTORIALES</h3>
+                        <table class="tabla-planes">
+                        <!--
                             <tr><td colspan="5" style="font-size:2.5em;padding:15px;color:gray">
                                 <span class="capital">P</span>lanes <span class="capital">E</span>stratégicos <span class="capital">S</span>ectoriales
                                 <hr/>
                             </td></tr>
+                        -->
                             <tr>
-                                <td class="sector" onclick="showObjetivos(1)" id="s1" descripcion="S1 Estado de Bienestar">
-                                    <img class="estrategico"  src="{{ asset('images/main/areas/BIENESTAR.svg') }}" />
+                                <td class="sector cuadro-sombra" onclick="showObjetivos(1)" id="s1" descripcion="S1 Estado de Bienestar" style="cursor: pointer;">
+                                    <img class="estrategico"  src="{{ asset('images/main/areas/indicador/Estadodebienestar.svg') }}"  />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(2)" id="s2" descripcion="S2 Educación">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/EDUCACION.svg') }}" />
+                                <td class="sector cuadro-sombra" onclick="showObjetivos(2)" id="s2" descripcion="S2 Educación" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/indicador/Educacion.svg') }}" />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(3)" id="s3" descripcion="S3 Salud">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/SALUD.svg') }}" />
+                                <td class="sector cuadro-sombra" onclick="showObjetivos(3)" id="s3" descripcion="S3 Salud" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/indicador/Salud.svg') }}" />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(4)" id="s4" descripcion="S4 Gobierno Honesto, Cercano y Transparente">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/HONESTO.svg') }}" />
+                                <td class="sector cuadro-sombra" onclick="showObjetivos(4)" id="s4" descripcion="S4 Gobierno Honesto, Cercano y Transparente" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/indicador/Gobiernohonesto.svg') }}" />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(5)" id="s5" descripcion="S5 Seguridad y Justicia">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/SEGURIDAD.svg') }}" />
+                                <td class="sector cuadro-sombra" onclick="showObjetivos(5)" id="s5" descripcion="S5 Seguridad y Justicia" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/indicador/Seguridadyjusticia.svg') }}" />
                                 </td>
                             </tr>
                             <tr>
-                                <td class="sector" onclick="showObjetivos(6)" id="s6" descripcion="S6 Crecimiento y Desarrollo Económico">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/ECONOMIA.svg') }}" />
+                                <td class="sector cuadro-sombra" onclick="showObjetivos(6)" id="s6" descripcion="S6 Crecimiento y Desarrollo Económico" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/indicador/Crecimientoydesarrolloeconomico.svg') }}" />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(7)" id="s7" descripcion="S7 Turismo">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/TURISMO.svg') }}" />
+                                <td class="sector cuadro-sombra" onclick="showObjetivos(7)" id="s7" descripcion="S7 Turismo" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/indicador/Turismo.svg') }}" />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(8)" id="s8" descripcion="S8 Fomento Agroalimentario y Desarrollo Rural">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/AGROALIMENTARIO.svg') }}" />
+                                <td class="sector cuadro-sombra" onclick="showObjetivos(8)" id="s8" descripcion="S8 Fomento Agroalimentario y Desarrollo Rural" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/indicador/Fomentoagroalimentario.svg') }}" />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(9)" id="s9" descripcion="S9 Infraestructuras y Sevicios Públicos">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/INFRAESTRUCTURA.svg') }}" />
+                                <td class="sector cuadro-sombra" onclick="showObjetivos(9)" id="s9" descripcion="S9 Infraestructuras y Sevicios Públicos" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/indicador/Infraestructura.svg') }}" />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(10)" id="s10" descripcion="S10 Movilidad">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/MOVILIDAD.svg') }}" />
+                                <td class="sector cuadro-sombra" onclick="showObjetivos(10)" id="s10" descripcion="S10 Movilidad" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/indicador/Movilidad.svg') }}" />
                                 </td>
                             </tr>
                         </table>
-                        <table style="color:white;text-align:center;font-size:1.3em;border:solid 1px white">
+                        <table class="tabla-planes-especiales">
                             <tr>
+                                <!--
                                 <td colspan="4" style="font-size:2.5em;padding:15px;color:gray;text-align:center;">
                                     <span class="capital">P</span>lanes <span class="capital">E</span>speciales
                                     <hr/>
                                 </td>
+                                -->
+                                <td colspan="4" style="font-size:1.3em;padding: 10px;color:gray;text-align:center;">
+                                    PLANES ESPECIALES
+                                </td>
                             </tr>
                             <tr>
-                                <td class="sector" onclick="showObjetivos(11)" id="s11" descripcion="E1 Igualdad de Gènero">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/IGUALDAD.svg') }}" />
+                                <td class="sector cuadro-sombra-especial" onclick="showObjetivos(11)" id="s11" descripcion="E1 Igualdad de Gènero" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/especiales/Igualdaddegenero.svg') }}" />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(12)" id="s12" descripcion="E2 Desarrollo Sostenible y Cambio Climático">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/SOSTENIBLE.svg') }}" />
+                                <td class="sector cuadro-sombra-especial" onclick="showObjetivos(12)" id="s12" descripcion="E2 Desarrollo Sostenible y Cambio Climático" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/especiales/Desarrollosostenible.svg') }}" />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(13)" id="s13" descripcion="E3 Interculturalidad, Pueblos y Comunidades Indígenas y Afromexicanas">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/INTERCULTURALIDAD.svg') }}" />
+                                <td class="sector cuadro-sombra-especial" onclick="showObjetivos(13)" id="s13" descripcion="E3 Interculturalidad, Pueblos y Comunidades Indígenas y Afromexicanas" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/especiales/Interculturalidad.svg') }}" />
                                 </td>
-                                <td class="sector" onclick="showObjetivos(14)" id="s14" descripcion="E4 Protecciòn Integral de Niñas, Niños y Adolescentes">
-                                    <img class="estrategico" src="{{ asset('images/main/areas/NNA.svg') }}" />
+                                <td class="sector cuadro-sombra-especial" onclick="showObjetivos(14)" id="s14" descripcion="E4 Protecciòn Integral de Niñas, Niños y Adolescentes" style="cursor: pointer;">
+                                    <img class="estrategico" src="{{ asset('images/main/areas/especiales/niños.svg') }}" />
                                 </td>
                             </tr>
                         </table>

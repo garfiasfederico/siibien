@@ -27,7 +27,7 @@
     <!-- Custom styles for this template-->
 </head>
 
-<body class="font-sans antialiased" id="page-top">
+<body class="font-sans antialiased" id="page-top" style="background-color: #ffffff; padding: 10px; border-radius: 10px; box-shadow: 0px 4px 6px rgba(0,0,0,0.05); margin-bottom: 40px;">
     <div id="wrapper">
         <!-- Sidebar -->
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark" id="accordionSidebar">
@@ -419,7 +419,7 @@
         </ul>
         <div id="content-wrapper" class="d-flex flex-column" style="">
 
-            <!-- Main Content -->
+           <!-- Main Content -->
             <div id="content">
 
                 <!-- Topbar -->
@@ -633,11 +633,12 @@
                 <!-- End of Topbar -->
 
                 <!-- Begin Page Content -->
-                <div class="container-fluid">
+                <div class="container-fluid bg-white py-3"
+                    style="background-image: url('{{ asset('images/logo_bg.png') }}'); background-size: 150px; background-repeat: repeat;">
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
                         @yield('encabezado')
                     </div>
-                    <main style="">
+                    <main>
                         @yield('content')
                     </main>
                 </div>
@@ -645,8 +646,8 @@
 
             </div>
             <!-- End of Main Content -->
-
-            <!-- Footer -->
+            <!--
+            !-- Footer --
             <footer class="sticky-footer bg-white">
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
@@ -656,7 +657,7 @@
                     </div>
                 </div>
             </footer>
-            <!-- End of Footer -->
+            !-- End of Footer -->
 
         </div>
         <!-- Page Content -->

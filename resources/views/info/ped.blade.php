@@ -1,20 +1,20 @@
 @extends('layouts.administrador')
-
+                
 @section('encabezado')
     <!--Heading-->
-    <h1 class="h3 mb-0 text-gray-800">Plan Estatal de Desarrollo 2022 - 2028</h1>
+    <h1 class="h4 font-weigth-bold" style="color: #111111; font-weight: 800 !importan; margin-bottom: 8px; line-height: 1;">PLAN ESTATAL DE DESARROLLO 2022-2028</h1>
 @endsection
 
 @section('content')
     <style>
         .eje {
             cursor: pointer;
-            border-bottom: solid 5px white !important;
+            border-bottom: solid 1px white !important;
         }
 
         .eje:hover {
             /*box-shadow: 10px 10px 10px #681b2e!important;*/
-            border-bottom: solid 5px gray !important;
+            border-bottom: solid 1px gray !important;
         }
 
         .trans:hover {
@@ -25,47 +25,192 @@
             background-color: #dfc3ca!important;
             color: black;
         }
+          .sombra-imagen {
+        box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3) !important; 
+        border-radius: 25px; 
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        
+        .sombra-imagen:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.45) !important;
+        }
+
+.contenedor-infografia {
+    position: relative;
+    width: 1000px;
+    max-width: 100%;
+    margin: auto;
+}
+
+.img-infografia {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Si quieres que .ejes-container se comporte como capa absoluta sobre la infografía */
+.ejes-container {
+    position: static;
+}
+
+.eje-btn,
+.btn-lupa {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    z-index: 5;
+}
+
+.eje-btn img,
+.btn-lupa img {
+    width: 22px;
+    height: auto;
+    margin: 0;
+}
+
+.eje-btn:hover,
+.btn-lupa:hover {
+    transform: scale(1.15);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Colores por eje */
+.eje1, .lupa-eje1 { background: #814e93; }
+.eje2, .lupa-eje2 { background: #de626d; }
+.eje3, .lupa-eje3 { background: #53b6aa; }
+.eje4, .lupa-eje4 { background: #6078ac; }
+.eje5, .lupa-eje5 { background: #72b85a; }
+
+/* Colores ejes transversales */
+.eje6, .lupa-eje6 { background: #009fe3; }
+.eje7, .lupa-eje7 { background: #b4975a; }
+.eje8, .lupa-eje8 { background: #8e1b3c; }
+.eje9, .lupa-eje9 { background: #7d2982; }
+
+/* Posiciones según las flechas rojas (contenedor de 1000px) */
+
+/* Eje I - Estado de Bienestar (flecha izquierda) */
+.lupa-eje1 {
+    top: 318px;
+    left: 18px;
+}
+
+/* Eje II - Gobierno honesto (flecha izquierda) */
+.lupa-eje2 {
+    top: 186px;
+    left: 18px;
+}
+
+/* Eje III - Seguridad y justicia (flecha derecha del recuadro superior) */
+.lupa-eje3 {
+    top: 76px;
+    left: 652px;
+}
+
+/* Eje IV - Crecimiento económico (flecha derecha) */
+.lupa-eje4 {
+    top: 188px;
+    right: 18px;
+}
+
+/* Eje V - Infraestructura y servicios públicos (flecha derecha) */
+.lupa-eje5 {
+    top: 315px;
+    right: 18px;
+}
+
+/* Eje VI - Igualdad de género (flecha izquierda) */
+.lupa-eje6 {
+    top: 448px;
+    left: 18px;
+}
+
+/* Eje VII - Desarrollo sostenible (flecha derecha) */
+.lupa-eje7 {
+    top: 445px;
+    right: 18px;
+}
+
+/* Eje VIII - Interculturalidad (flecha izquierda) */
+.lupa-eje8 {
+    top: 572px;
+    left: 18px;
+}
+
+/* Eje IX - Niñas, niños y adolescentes (flecha derecha) */
+.lupa-eje9 {
+    top: 565px;
+    right: 18px;
+}
+
     </style>
-    <div class="col-lg-12 mb-4">
-        <div class="card shadow mb-4">
-            <div class="card-header py-3" style="background-color: #681b2e;">
-                <h6 class="m-0 font-weight-bold text-light">PED 2022 - 2028</h6>
+    
+    <div class="col-lg-12">
+        <div class="card shadow mb-3 border-0" style="border-radius: 25px; overflow: hidden;">
+            <div class="sombra-imagen card-header border-0 py-3 px-4" style="background-color: #681b2e; border-radius: 25px;">
+                <h6 class="m-0 font-weight-bold text-light">PED 2022-2028</h6>
             </div>
-            <div class="card-body">
+        </div>
+        <div class="bg-white w-100 border-0 shadow-none">
+            <div class="p-2 p-md-3">
                 <center>
-                    <p style="width:90%;text-align:justify">
+                    <p style="width:100%;text-align:justify">
 
                     </p>
                     <table style="width: 100%;text-align:center">
 
                     </table>
-                    <div style="width: 100%">
-                        <img style="width:200px;" src="{{ asset('resources/images/logo_ped.png') }}" </div>
+                    <!--
+                    <div style="width: 80%">
+                        <img class="d-block w-100;" style="height: auto" src="{{ asset('resources/images/PED.svg') }}">
+                    </div>
+                    -->
+                    <!--
                         <table style="color:white;text-align:center;font-size:1.3em;border:solid 1px white">
                             <tr>
                                 <td class="eje" onclick="showTemas(1)" id="eje1"
                                     style="background-color: rgb(129,78,147);width:20%;padding:10px;height:250px;cursor:pointer;border:solid 10px white;border-radius:40px;">
-                                    <!--<img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" /><br /><br />-->
+                                    <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" />
+                                        <br />
+                                        <br />
+                                    
                                     1. Estado de Bienestar para todas las oaxaqueñas y oaxaqueños
                                 </td>
                                 <td class="eje" onclick="showTemas(2)" id="eje2"
                                     style="background-color: rgb(222,98,109);width:20%;padding:10px;height:250px;cursor:pointer;border:solid 10px white;border-radius:40px;">
-                                    <!--<img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" /><br /><br />-->
+                                    <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" /><br /><br />
                                     2. Gobierno honesto, cercano y Transparente al servicio de los pueblos y comunidades
                                 </td>
                                 <td class="eje" onclick="showTemas(3)" id="eje3"
                                     style="background-color: rgb(83,182,170);width:20%;padding:10px;height:250px;cursor:pointer;border:solid 10px white;border-radius:40px;">
-                                    <!--<img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" /><br /><br />-->
+                                    <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" /><br /><br />
                                     3. Seguridad y justicia para vivir en paz
                                 </td>
                                 <td class="eje" onclick="showTemas(4)" id="eje4"
                                     style="background-color: rgb(96,120,172);width:20%;padding:10px;height:250px;cursor:pointer;border:solid 10px white;border-radius:40px;">
-                                    <!--<img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" /><br /><br />-->
+                                    <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" /><br /><br />
                                     4. Crecimiento y desarrollo económico para las ocho regiones
                                 </td>
                                 <td class="eje" onclick="showTemas(5)" id="eje5"
                                     style="background-color: rgb(114,184,90);width:20%;padding:10px;height:250px;cursor:pointer;border:solid 10px white;border-radius:40px;">
-                                    <!--<img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" /><br /><br />-->
+                                    <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" /><br /><br />
                                     5. Infraestructura y servicios públicos para el desarrollo de Oaxaca
                                 </td>
                             </tr>
@@ -92,6 +237,96 @@
                                 </td>
                             </tr>
                         </table>
+                        -->
+
+                        <div class="bg-white w-100 border-0 shadow-none">
+                            <div class="p-2 p-md-3">
+                                <div class="contenedor-infografia">
+                                    <img src="{{ asset('resources/images/PED.svg') }}" alt="PED 2022-2028" class="img-infografia">
+
+                                    <button type="button" class="btn-lupa lupa-eje1" onclick="showTemas(1)" title="Eje I">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                    <button type="button" class="btn-lupa lupa-eje2" onclick="showTemas(2)" title="Eje II">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                    <button type="button" class="btn-lupa lupa-eje3" onclick="showTemas(3)" title="Eje III">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                    <button type="button" class="btn-lupa lupa-eje4" onclick="showTemas(4)" title="Eje IV">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                    <button type="button" class="btn-lupa lupa-eje5" onclick="showTemas(5)" title="Eje V">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                    <button type="button" class="btn-lupa lupa-eje6" onclick="showTemas(6)" title="Igualdad de género">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+
+                                    <button type="button" class="btn-lupa lupa-eje7" onclick="showTemas(7)" title="Desarrollo sostenible">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+
+                                    <button type="button" class="btn-lupa lupa-eje8" onclick="showTemas(8)" title="Interculturalidad">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+
+                                    <button type="button" class="btn-lupa lupa-eje9" onclick="showTemas(9)" title="Niñas, Niñas y Adolescentes">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Contenedores ocultos solo como fuente de HTML para $("#eje" + eje).html() -->
+                                <div id="fuente-ejes-modal" style="display: none;">
+                                    <div id="eje1">
+                                        <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" />
+                                        <br /><br />
+                                        1. Estado de Bienestar para todas las oaxaqueñas y oaxaqueños
+                                    </div>
+                                    <div id="eje2">
+                                        <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" />
+                                        <br /><br />
+                                        2. Gobierno honesto, cercano y Transparente al servicio de los pueblos y comunidades
+                                    </div>
+                                    <div id="eje3">
+                                        <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" />
+                                        <br /><br />
+                                        3. Seguridad y justicia para vivir en paz
+                                    </div>
+                                    <div id="eje4">
+                                        <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" />
+                                        <br /><br />
+                                        4. Crecimiento y desarrollo económico para las ocho regiones
+                                    </div>
+                                    <div id="eje5">
+                                        <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" />
+                                        <br /><br />
+                                        5. Infraestructura y servicios públicos para el desarrollo de Oaxaca
+                                    </div>
+                                     <div id="eje6">
+                                        <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" />
+                                        <br /><br />
+                                        6. Igualdad de Genero
+                                    </div>
+                                     <div id="eje7">
+                                        <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" />
+                                        <br /><br />
+                                        7. Desarrollo Sostenible
+                                    </div>
+                                     <div id="eje8">
+                                        <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" />
+                                        <br /><br />
+                                        8. Interculturalidad
+                                    </div>
+                                     <div id="eje9">
+                                        <img style="width: 100px;" src="{{ asset('resources/images/ped.png') }}" />
+                                        <br /><br />
+                                        9. Niñas, Niños y adolecentes
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
                 </center>
             </div>
         </div>
