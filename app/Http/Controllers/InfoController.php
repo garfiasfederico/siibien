@@ -36,13 +36,14 @@ class InfoController extends Controller
             "Paz, Justicia e Instituciones Sólidas",
             "Alianzas para Lograr los Objetivos",
         ];
-        $ods = $req->ods_id;
+        $ods = (int) $req->ods_id;
         $color = $colors[$ods-1];
         $odsdesc = $descods[$ods-1];
+        $imagenOds = 'ODS_' . str_pad($ods, 2, '0', STR_PAD_LEFT) . '.png';
 
         $odsinfo = ObjetivoODS::where("id", $ods)->first();
         $metasods = MetasODS::where("objetivos_ods_id", $ods)->get();
-        return view("info.infoods")->with("ods", $odsinfo)->with("metas", $metasods)->with("color",$color)->with("odsdesc",$odsdesc);
+        return view("info.infoods")->with("ods", $odsinfo)->with("metas", $metasods)->with("color",$color)->with("odsdesc",$odsdesc)->with("imagenOds", $imagenOds);
     }
 
     public function ped(){

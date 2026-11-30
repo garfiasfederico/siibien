@@ -10,7 +10,14 @@
 
 </style>
 <center>
-    <h2 style="color:#{{$color}}">{{$odsdesc}}</h2>
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+        <img
+            src="{{ asset('images/ODS/' . $imagenOds) }}"
+            alt="{{ $odsdesc }}"
+            style="width: 80px; height: 80px; object-fit: contain; flex-shrink: 0;"
+        />
+        <h2 style="color: #{{ $color }}; margin: 0;">{{ $odsdesc }}</h2>
+    </div>
     <table style="width: 80%" border="1">
         <tr>
             <th>Clave:</th>
