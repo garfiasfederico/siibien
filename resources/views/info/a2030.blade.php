@@ -27,11 +27,11 @@
         box-shadow: 0 12px 24px rgb(0, 0, 0);
     }
     .tabla-planes {
-            width: 100%;
+            width: 40%;
             table-layout:fixed;
             margin: 0 auto;
             border-collapse: separate;
-            border-spacing: 30px;
+            border-spacing: 35px;
         }
         .tabla-scroll-wrapper {
             width: 100%;
@@ -43,7 +43,7 @@
 
         .tabla-ods {
             width: max-content; /* Mantiene el ancho natural de las columnas sin aplastarlas */
-            min-width: 100%;
+            min-width: 40%;
             border-collapse: separate;
             border-spacing: 40px;
         }
@@ -56,8 +56,8 @@
         }
 
         .estrategico {
-            width: 150px; /* Tamaño cómodo para que no se vean apretados */
-            height: 150px;
+            width: 40px; /* Tamaño cómodo para que no se vean apretados */
+            height: 40px;
             object-fit: contain;
             display: block;
             box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16);
