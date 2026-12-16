@@ -10,11 +10,24 @@ use App\Models\TemaPED;
 use App\Models\InformeAccion;
 use App\Models\InformeAccionTemporal;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function index()
-    {
+    public function index(Request $request)
+{
+    $user = $request->user();
+
+    $esAdministrador = $user
+        && $user->hasRole('administrador')
+        && session('idDependencia') == 0
+        && $user->cuenta != 'SIIBIEN.IARTO';
+
+    if (! $esAdministrador) {
+        return view('main', [
+            'esAdministrador' => false,
+        ]);
+    }
         $totalSolicitudesAlta = InformeAccionTemporal::count();
         
         $totalDependencias = Dependencia::where('status', 1)->count();
@@ -290,6 +303,7 @@ class DashboardController extends Controller
 
 
         return view('main', compact(
+            'esAdministrador',
             'totalP',
             'totalCT',
             'totalVinculos',
