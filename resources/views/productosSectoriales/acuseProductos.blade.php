@@ -347,10 +347,10 @@
             </table>
         </div>
 
-        <div class="leyenda">
+        <!--<div class="leyenda" style="display: none">
             <strong>NOTA:</strong> La dependencia o entidad es responsable de este producto;
             aún cuando sus datos, desempeño y variables puedan depender o pertenecer a fuentes externas.
-        </div>
+        </div>-->
     </div>
 </body>
 

@@ -235,6 +235,7 @@
                                     <th>Estatus</th>
                                     <th>Desempeño 2023</th>
                                     <th>Desempeño 2024</th>
+                                    <th>Desempeño 2025</th>
                                     <th>Seguimiento</th>
                                     <th>Permisos</th>
                                     <th>Opciones</th>
@@ -305,6 +306,26 @@
                                                 endif;
                                             @endphp
                                             <img style="width:50px;" src="{{asset("/images/productos/".$img2024)}}">
+                                        </td>
+                                        <td>
+                                            @php
+                                                $meta2025 = SeguimientoMeta::where("idProducto",$producto->idProducto)->where("año",2025)->first();
+                                                if($meta2025 != null):                                                                                                       
+                                                    if($meta2025->valor_indicador <= 0 )
+                                                        $img2025 = "no_atendido.png";
+                                                    elseif ($meta2025->valor_indicador >= .1 && $meta2025->valor_indicador <= .60)
+                                                        $img2025 = "no_satisfactorio.png";
+                                                    elseif ($meta2025->valor_indicador >= .61 && $meta2025->valor_indicador <= .79)
+                                                        $img2025 = "regular.png";
+                                                    elseif ($meta2025->valor_indicador >= .80 && $meta2025->valor_indicador <= .90)
+                                                        $img2025 = "satisfactorio.png";
+                                                    else
+                                                        $img2025 = "sobresaliente.png";                                                
+                                                else:
+                                                    $img2025 = "no_aplica.svg";
+                                                endif;
+                                            @endphp
+                                            <img style="width:50px;" src="{{asset("/images/productos/".$img2025)}}">
                                         </td>
                                         <td class="text-center">
                                             @if($producto->estado_producto !== 'baja')
