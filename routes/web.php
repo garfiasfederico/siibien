@@ -311,7 +311,6 @@ Route::middleware('auth')->group(function () {
             Route::get('/informe/cumplimiento', [InformeController::class, 'cumplimiento'])->name("informe.cumplimiento");
             Route::get('/informe/resumen', [InformeController::class, 'resumen'])->name("informe.resumen");
             Route::get('/informe/porlineas', [InformeController::class, 'porlineas'])->name("informe.porlineas");
-            //ruta de la vista del dashboard principal
 
 
         });
