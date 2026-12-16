@@ -9,14 +9,31 @@ use Illuminate\Http\Request;
 
 class MatrizController extends Controller
 {
-    //
+    /*
     public function index()
     {
         $dependencias = Dependencia::where("status",1)->get();
         $temas = TemaPED::all();
         return view("informe.matriz")->with("dependencias", $dependencias)->with("temas_base",$temas->toArray());
     }
+*/
+public function index()
+    {
+        $dependencias = Dependencia::where('status', 1)->get();
+        $temas = TemaPED::all();
 
+        $registrosMatriz = MatrizCoordinacion::where('informe', '2')->get();
+        $totalP = $registrosMatriz->where('tipo', 'P')->count();
+        $totalCT = $registrosMatriz->where('tipo', 'CT')->count();
+        $depsActivas = $registrosMatriz->pluck('dependencias_id')->unique()->count();
+
+        return view('informe.matriz', compact(
+            'dependencias',
+            'totalP',
+            'totalCT',
+            'depsActivas'
+        ))->with('temas_base', $temas->toArray());
+    }
     public function uptroltema(Request $request)
     {
         $dependencia = $request->dependencia;

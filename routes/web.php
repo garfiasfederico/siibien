@@ -26,7 +26,7 @@ use App\Http\Controllers\SectorialController;
 
 use App\Http\Controllers\ProductoSectorialController;
 use App\Http\Controllers\AsistenciaController;
-
+use App\Http\Controllers\DashboardController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -304,8 +304,8 @@ Route::middleware('auth')->group(function () {
             Route::get('/informe/cumplimiento', [InformeController::class, 'cumplimiento'])->name("informe.cumplimiento");
             Route::get('/informe/resumen', [InformeController::class, 'resumen'])->name("informe.resumen");
             Route::get('/informe/porlineas', [InformeController::class, 'porlineas'])->name("informe.porlineas");
-
-
+            //ruta de la vista del dashboard principal
+            Route::get('/main', [DashboardController::class, 'index'])->name('main');
 
 
         });
