@@ -113,8 +113,14 @@ Route::get('/consumeapi', [TemporalController::class, 'consumeapi'])->name('cons
 Route::middleware('auth')->group(function () {
 
     Route::middleware('blocked')->group(function () {
+     Route::get('/main', [
+            DashboardController::class,
+            'index'
+        ])
+        ->middleware('verified')
+        ->name('main');
 
-        Route::get('/main', function () {
+       /* Route::get('/main', function () {
             if (session("idDependencia") == 0)
                 $indicadores = Indicador::join("dependencia", "dependencia.idDependencia", "=", "indicador.idDependencia")
                     ->where("indicador.status", 1)
@@ -126,6 +132,7 @@ Route::middleware('auth')->group(function () {
 
             return view('main')->with("indicadores", $indicadores);
         })->middleware(['auth', 'verified'])->name('main');
+    */
 
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -305,7 +312,6 @@ Route::middleware('auth')->group(function () {
             Route::get('/informe/resumen', [InformeController::class, 'resumen'])->name("informe.resumen");
             Route::get('/informe/porlineas', [InformeController::class, 'porlineas'])->name("informe.porlineas");
             //ruta de la vista del dashboard principal
-            Route::get('/main', [DashboardController::class, 'index'])->name('main');
 
 
         });
