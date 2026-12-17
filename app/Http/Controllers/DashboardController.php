@@ -15,21 +15,95 @@ use Illuminate\Http\Request;
 class DashboardController extends Controller
 {
     public function index(Request $request)
-{
-    $user = $request->user();
+    {
+        $user = $request->user();
+        $idDependencia = session('idDependencia');
 
-    $esAdministrador = $user
-        && $user->hasRole('administrador')
-        && session('idDependencia') == 0
-        && $user->cuenta != 'SIIBIEN.IARTO';
+        $esAdministrador = $user
+            && $user->hasRole('administrador')
+            && $idDependencia == 0
+            && $user->cuenta != 'SIIBIEN.IARTO';
 
-    if (! $esAdministrador) {
-        return view('main', [
-            'esAdministrador' => false,
-        ]);
+        if (! $esAdministrador) {
+            $datosDependencia = $this->resumenPorDependencia((int) $idDependencia);
+
+            return view('main', array_merge([
+                'esAdministrador' => false,
+                'idDependencia'   => $idDependencia,
+            ], $datosDependencia));
+        }
+
+        $datosAdmin = $this->resumenGeneralAdmin();
+
+        return view('main', array_merge([
+            'esAdministrador' => true,
+        ], $datosAdmin));
     }
+
+    private function resumenPorDependencia(int $idDependencia): array
+    {
+        if ($idDependencia <= 0) {
+            return [
+                'totalAccionesUsuario'      => 0,
+                'accionesActivasUsuario'    => 0,
+                'accionesReportan4toUsuario'=> 0,
+                'totalParrafosUsuario'      => 0,
+                'parrafosOrdenadosUsuario'  => 0,
+                'parrafosSinOrdenarUsuario' => 0,
+                'pctOrdenamientoUsuario'    => 0,
+                'totalComplementosUsuario'  => 0,
+                'solicitudesAltaUsuario'    => 0,
+                'vinculosMatrizUsuario'     => 0,
+            ];
+        }
+
+        $accionesQuery = InformeAccion::where('idDependencia', $idDependencia);
+        $idsAcciones = (clone $accionesQuery)->pluck('id');
+
+        $parrafosQuery = InformeParrafo::whereIn('informe_acciones_id', $idsAcciones);
+
+        $totalParrafos = (clone $parrafosQuery)->count();
+        $parrafosOrdenados = (clone $parrafosQuery)->whereNotNull('orden_ct')->count();
+        $parrafosSinOrdenar = (clone $parrafosQuery)->whereNull('orden_ct')->count();
+
+        $pctOrdenamiento = $totalParrafos > 0
+            ? round(($parrafosOrdenados / $totalParrafos) * 100, 1)
+            : 0;
+
+        $totalComplementos = InformeMedio::join(
+                'informe_parrafos',
+                'informe_parrafos.id',
+                '=',
+                'informe_medios.idParrafo'
+            )
+            ->whereIn('informe_parrafos.informe_acciones_id', $idsAcciones)
+            ->count();
+
+        $solicitudesAlta = InformeAccionTemporal::where('idDependencia', $idDependencia)
+            ->count();
+
+        $vinculosMatriz = MatrizCoordinacion::where('informe', 2)
+            ->where('dependencias_id', $idDependencia)
+            ->count();
+
+        return [
+            'totalAccionesUsuario'       => (clone $accionesQuery)->count(),
+            'accionesActivasUsuario'     => (clone $accionesQuery)->where('status', 1)->count(),
+            'accionesReportan4toUsuario' => (clone $accionesQuery)->where('reporta4to', 1)->count(),
+            'totalParrafosUsuario'       => $totalParrafos,
+            'parrafosOrdenadosUsuario'   => $parrafosOrdenados,
+            'parrafosSinOrdenarUsuario'  => $parrafosSinOrdenar,
+            'pctOrdenamientoUsuario'     => $pctOrdenamiento,
+            'totalComplementosUsuario'   => $totalComplementos,
+            'solicitudesAltaUsuario'     => $solicitudesAlta,
+            'vinculosMatrizUsuario'      => $vinculosMatriz,
+        ];
+    }
+
+    private function resumenGeneralAdmin(): array
+    {
         $totalSolicitudesAlta = InformeAccionTemporal::count();
-        
+
         $totalDependencias = Dependencia::where('status', 1)->count();
 
         $totalP = MatrizCoordinacion::where('informe', 2)
@@ -53,7 +127,6 @@ class DashboardController extends Controller
             ->select('dependencias_id', 'tipo', 'idTemaPED')
             ->get();
 
-      
         $queryParrafos = InformeParrafo::join(
                 'informe_acciones',
                 'informe_acciones.id',
@@ -86,7 +159,6 @@ class DashboardController extends Controller
             ? round(($parrafosOrdenados / $totalParrafos) * 100, 1)
             : 0;
 
-      
         $totalComplementos = InformeMedio::join(
                 'informe_parrafos',
                 'informe_parrafos.id',
@@ -103,13 +175,13 @@ class DashboardController extends Controller
             ->where('informe_acciones.reporta4to', 1)
             ->count();
 
-       $estados = InformeAccionTemporal::query()
-        ->select(
-            'estado',
-            DB::raw('COUNT(*) as total')
-        )
-        ->groupBy('estado')
-        ->pluck('total', 'estado');
+        $estados = InformeAccionTemporal::query()
+            ->select(
+                'estado',
+                DB::raw('COUNT(*) as total')
+            )
+            ->groupBy('estado')
+            ->pluck('total', 'estado');
 
         $datosEstados = [
             (int) ($estados['aceptado'] ?? 0),
@@ -125,13 +197,13 @@ class DashboardController extends Controller
             ->groupBy('tipo')
             ->pluck('total', 'tipo');
 
-            $datosTipos = [
-                (int) ($tipos['accion'] ?? $tipos['Accion'] ?? 0),
-                (int) ($tipos['programa'] ?? $tipos['Programa'] ?? 0),
-                (int) ($tipos['proyecto'] ?? $tipos['Proyecto'] ?? 0),
-            ];
+        $datosTipos = [
+            (int) ($tipos['accion'] ?? $tipos['Accion'] ?? 0),
+            (int) ($tipos['programa'] ?? $tipos['Programa'] ?? 0),
+            (int) ($tipos['proyecto'] ?? $tipos['Proyecto'] ?? 0),
+        ];
 
-         $dependenciasSolicitudes = InformeAccionTemporal::join(
+        $dependenciasSolicitudes = InformeAccionTemporal::join(
                 'dependencia',
                 'dependencia.idDependencia',
                 '=',
@@ -154,10 +226,9 @@ class DashboardController extends Controller
             ->pluck('total')
             ->toArray();
 
-       $paresConParrafos = [];
+        $paresConParrafos = [];
 
         foreach ($parrafosValidos as $p) {
-
             $paresConParrafos[
                 $p->idTemaPED . '-' . $p->idDependencia
             ] = true;
@@ -165,7 +236,6 @@ class DashboardController extends Controller
 
         $enviadosRevision = $registrosMatriz
             ->filter(function ($item) use ($paresConParrafos) {
-
                 $clave =
                     $item->idTemaPED .
                     '-' .
@@ -174,8 +244,6 @@ class DashboardController extends Controller
                 return isset($paresConParrafos[$clave]);
             })
             ->count();
-
-        
 
         $temas = TemaPED::select(
             'idTemaPED',
@@ -187,31 +255,23 @@ class DashboardController extends Controller
         $mapTemaAEje = [];
 
         foreach ($temas as $tema) {
-
             $clave = trim((string) $tema->temaPEDClave);
             $prefijo = explode('.', $clave)[0] ?? '';
 
             if (in_array($prefijo, ['1', '2', '3', '4', '5'], true)) {
-
                 $nombreEje = 'Eje ' . $prefijo;
-
             } elseif ($prefijo === '6') {
-
                 $nombreEje = 'Transversales';
-
             } else {
-
                 $nombreEje = $tema->idEjePED
                     ? 'Eje ' . $tema->idEjePED
                     : null;
             }
 
             if ($nombreEje) {
-
                 $mapTemaAEje[$tema->idTemaPED] = $nombreEje;
 
                 if (!isset($resumenPorEje[$nombreEje])) {
-
                     $resumenPorEje[$nombreEje] = [
                         'ordenados' => 0,
                         'sin_ordenar' => 0,
@@ -221,7 +281,6 @@ class DashboardController extends Controller
         }
 
         foreach ($parrafosValidos as $p) {
-
             $eje = $mapTemaAEje[$p->idTemaPED] ?? null;
 
             if (!$eje) {
@@ -229,11 +288,8 @@ class DashboardController extends Controller
             }
 
             if ($p->orden_ct === null) {
-
                 $resumenPorEje[$eje]['sin_ordenar']++;
-
             } else {
-
                 $resumenPorEje[$eje]['ordenados']++;
             }
         }
@@ -243,8 +299,6 @@ class DashboardController extends Controller
         $labelsEjes = array_keys($resumenPorEje);
         $datosOrdenados = array_column($resumenPorEje, 'ordenados');
         $datosSinOrdenar = array_column($resumenPorEje, 'sin_ordenar');
-
-      
 
         $accionesInforme = InformeAccion::select(
             'id',
@@ -301,9 +355,7 @@ class DashboardController extends Controller
 
         $totalParrafosAcciones = (int) $parrafosPorAccion->sum();
 
-
-        return view('main', compact(
-            'esAdministrador',
+        return compact(
             'totalP',
             'totalCT',
             'totalVinculos',
@@ -329,13 +381,11 @@ class DashboardController extends Controller
             'limiteTotalParrafos',
             'accionesConAnexo',
             'totalParrafosAcciones',
-
-            // NUEVAS VARIABLES
             'totalSolicitudesAlta',
             'datosEstados',
             'datosTipos',
             'labelsDependencias',
             'datosDependencias'
-        ));
+        );
     }
 }
