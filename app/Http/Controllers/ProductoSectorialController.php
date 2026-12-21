@@ -507,7 +507,7 @@ class ProductoSectorialController extends Controller
                 $programado = $seguimiento->programado ?? null;
             }
 
-            if ($anio !== 2025 || !$seguimiento) {
+            if ($anio !== 2030 || !$seguimiento) {
                 $realizado = $seguimiento->realizado ?? null;
                 $valor_indicador = $seguimiento->valor_indicador ?? null;
             }

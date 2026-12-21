@@ -1265,7 +1265,7 @@
                                 prog.required = editable;
                                 }
 
-                                    real.disabled = !(anio == anioSeleccionado && anioSeleccionado == 2025);
+                                    real.disabled = !(anio == anioSeleccionado && anioSeleccionado == 2030);
                                     
                                 }
                             });
