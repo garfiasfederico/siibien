@@ -236,6 +236,7 @@
                         </label>
 
                         <select id="anio" class="form-control d-inline-block" style="width: 120px; margin-right: 15px;">
+                            <option value="2026">2026</option>
                             <option value="2025">2025</option>
                             <option value="2024">2024</option>
                             <option value="2023">2023</option>
@@ -270,6 +271,7 @@
                                         <th>Responsable</th>
                                         <th>Desempeño 2023</th>
                                         <th>Desempeño 2024</th>
+                                        <th>Desempeño 2025</th>
                                         <th>Estatus</th>                                        
                                         <th>Opciones</th>
                                     </tr>
@@ -323,6 +325,26 @@
                                                     endif;
                                                 @endphp
                                                 <img style="width:50px;" src="{{asset("/images/productos/".$img2024)}}">
+                                            </td>
+                                            <td style="vertical-align: middle;text-align:center">
+                                                @php
+                                                    $meta2025 = SeguimientoMeta::where("idProducto",$producto->idProducto)->where("año",2025)->first();
+                                                    if($meta2025 != null):                                                                                                       
+                                                        if($meta2025->valor_indicador <= 0 )
+                                                            $img2025 = "no_atendido.png";
+                                                        elseif ($meta2025->valor_indicador >= .1 && $meta2025->valor_indicador <= .60)
+                                                            $img2025 = "no_satisfactorio.png";
+                                                        elseif ($meta2025->valor_indicador >= .61 && $meta2025->valor_indicador <= .79)
+                                                            $img2025 = "regular.png";
+                                                        elseif ($meta2025->valor_indicador >= .80 && $meta2025->valor_indicador <= .90)
+                                                            $img2025 = "satisfactorio.png";
+                                                        else
+                                                            $img2025 = "sobresaliente.png";                                                
+                                                    else:
+                                                        $img2025 = "no_aplica.svg";
+                                                    endif;
+                                                @endphp
+                                                <img style="width:50px;" src="{{asset("/images/productos/".$img2025)}}">
                                             </td>
                                             <td style="vertical-align: middle; text-align:center">
                                                 @if ($producto->estado_producto === 'baja')
